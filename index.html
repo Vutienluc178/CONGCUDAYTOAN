@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trình tạo Prompt đa năng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .sidebar-btn.active {
+            background-color: #2563eb;
+            color: white;
+        }
+        .form-section {
+            display: none;
+        }
+        .form-section.active {
+            display: block;
+        }
+        .copy-feedback {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-700">Trình tạo Prompt đa năng</h1>
+            <p class="text-gray-600 mt-2">Chọn một mẫu, điền thông tin và tạo câu lệnh hoàn chỉnh chỉ trong vài giây.</p>
+        </header>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar for navigation -->
+            <aside class="lg:w-1/4">
+                <div class="bg-white rounded-lg shadow-md p-4 sticky top-8">
+                    <h2 class="font-bold text-lg mb-4 border-b pb-2">Chọn mẫu Prompt</h2>
+                    <nav class="flex flex-col space-y-2">
+                        <button data-form-id="1" class="sidebar-btn w-full text-left p-3 rounded-md hover:bg-blue-100 transition-colors duration-200 active">1. Slide Toán học</button>
+                        <button data-form-id="2" class="sidebar-btn w-full text-left p-3 rounded-md hover:bg-blue-100 transition-colors duration-200">2. App Canva SDK (Toán)</button>
+                        <button data-form-id="3" class="sidebar-btn w-full text-left p-3 rounded-md hover:bg-blue-100 transition-colors duration-200">3. Gemini - Canvas (Toán)</button>
+                        <button data-form-id="4" class="sidebar-btn w-full text-left p-3 rounded-md hover:bg-blue-100 transition-colors duration-200">4. Viết thông báo</button>
+                        <button data-form-id="5" class="sidebar-btn w-full text-left p-3 rounded-md hover:bg-blue-100 transition-colors duration-200">5. Soạn hướng dẫn</button>
+                        <button data-form-id="6" class="sidebar-btn w-full text-left p-3 rounded-md hover:bg-blue-100 transition-colors duration-200">6. Tìm kiếm thông tin</button>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Main content area -->
+            <main class="lg:w-3/4">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <!-- Section 1: Math Slides -->
+                    <div id="form-1" class="form-section active">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Form Prompt chuẩn khi làm slide Toán</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="s1-lop" class="block text-sm font-medium text-gray-700 mb-1">Lớp</label>
+                                <input type="text" id="s1-lop" placeholder="VD: 10" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="s1-chude" class="block text-sm font-medium text-gray-700 mb-1">Chủ đề</label>
+                                <input type="text" id="s1-chude" placeholder="VD: Phương trình đường thẳng" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <button onclick="generatePrompt(1)" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition-colors duration-200">Tạo Prompt</button>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Canva Apps SDK -->
+                    <div id="form-2" class="form-section">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Câu lệnh tổng quát cho mọi chủ đề Toán học (Canva Apps SDK)</h3>
+                         <div class="space-y-4">
+                            <div>
+                                <label for="s2-chude" class="block text-sm font-medium text-gray-700 mb-1">Chủ đề Toán học</label>
+                                <input type="text" id="s2-chude" placeholder="VD: Đồ thị hàm số bậc hai" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="s2-lop" class="block text-sm font-medium text-gray-700 mb-1">Đối tượng học sinh Lớp</label>
+                                <select id="s2-lop" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                    <option>10</option>
+                                    <option>11</option>
+                                    <option>12</option>
+                                </select>
+                            </div>
+                            <button onclick="generatePrompt(2)" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition-colors duration-200">Tạo Prompt</button>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Gemini - Canvas -->
+                    <div id="form-3" class="form-section">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Câu lệnh tổng quát cho Gemini – Canvas (mọi chủ đề Toán học)</h3>
+                        <div class="space-y-4">
+                             <div>
+                                <label for="s3-chude" class="block text-sm font-medium text-gray-700 mb-1">Chủ đề Toán học</label>
+                                <input type="text" id="s3-chude" placeholder="VD: Các số đặc trưng đo xu thế trung tâm" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <button onclick="generatePrompt(3)" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition-colors duration-200">Tạo Prompt</button>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Announcements -->
+                    <div id="form-4" class="form-section">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Formpt tổng quát để viết thông báo</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="s4-doituong" class="block text-sm font-medium text-gray-700 mb-1">Đối tượng</label>
+                                 <select id="s4-doituong" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                                    <option>học sinh</option>
+                                    <option>phụ huynh</option>
+                                    <option>cả hai</option>
+                                </select>
+                            </div>
+                             <div>
+                                <label for="s4-noidung" class="block text-sm font-medium text-gray-700 mb-1">Nội dung cần thông báo</label>
+                                <textarea id="s4-noidung" rows="3" placeholder="VD: Kế hoạch tham quan Dinh Độc Lập" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"></textarea>
+                            </div>
+                            <button onclick="generatePrompt(4)" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition-colors duration-200">Tạo Prompt</button>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: AI Guides -->
+                    <div id="form-5" class="form-section">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Formpt tổng quát để AI soạn hướng dẫn</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="s5-lop" class="block text-sm font-medium text-gray-700 mb-1">Lớp</label>
+                                <input type="text" id="s5-lop" placeholder="VD: 11" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label for="s5-chude" class="block text-sm font-medium text-gray-700 mb-1">Chủ đề cụ thể</label>
+                                <input type="text" id="s5-chude" placeholder="VD: Giới hạn của hàm số" class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <button onclick="generatePrompt(5)" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition-colors duration-200">Tạo Prompt</button>
+                        </div>
+                    </div>
+
+                     <!-- Section 6: Search Information -->
+                    <div id="form-6" class="form-section">
+                        <h3 class="text-xl font-semibold mb-4 text-blue-600">Formpt tổng quát để tìm kiếm và tổng hợp thông tin</h3>
+                        <div class="space-y-4">
+                             <div>
+                                <label for="s6-chude" class="block text-sm font-medium text-gray-700 mb-1">Chủ đề</label>
+                                <input type="text" id="s6-chude" placeholder="VD: Hàm số bậc hai, Xác suất, Hình học không gian..." class="w-full p-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            <button onclick="generatePrompt(6)" class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 transition-colors duration-200">Tạo Prompt</button>
+                        </div>
+                    </div>
+
+                </div>
+                
+                <!-- Output area -->
+                <div id="output-container" class="mt-8 bg-white rounded-lg shadow-md p-6 hidden">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-600">Prompt đã tạo</h3>
+                    <div class="relative">
+                        <textarea id="generated-prompt" readonly class="w-full h-96 p-4 bg-gray-50 border border-gray-200 rounded-md text-sm leading-relaxed"></textarea>
+                        <button id="copy-btn" class="absolute top-3 right-3 bg-gray-200 text-gray-700 px-3 py-1 rounded-md text-sm hover:bg-gray-300">Sao chép</button>
+                        <div id="copy-feedback" class="absolute top-3 right-3 bg-green-500 text-white px-3 py-1 rounded-md text-sm opacity-0 pointer-events-none">Đã sao chép!</div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const sidebarButtons = document.querySelectorAll('.sidebar-btn');
+        const formSections = document.querySelectorAll('.form-section');
+        const outputContainer = document.getElementById('output-container');
+        const outputTextarea = document.getElementById('generated-prompt');
+        const copyButton = document.getElementById('copy-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        // Sidebar navigation logic
+        sidebarButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const formId = button.getAttribute('data-form-id');
+
+                sidebarButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                formSections.forEach(section => {
+                    if (section.id === `form-${formId}`) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+                outputContainer.classList.add('hidden');
+            });
+        });
+
+        // Copy to clipboard logic
+        copyButton.addEventListener('click', () => {
+            outputTextarea.select();
+            document.execCommand('copy');
+            
+            copyFeedback.style.opacity = '1';
+            setTimeout(() => {
+                copyFeedback.style.opacity = '0';
+            }, 2000);
+        });
+
+        function generatePrompt(formId) {
+            let generatedText = '';
+            
+            switch(formId) {
+                case 1:
+                    const lop1 = document.getElementById('s1-lop').value || 'X';
+                    const chude1 = document.getElementById('s1-chude').value || 'Y';
+                    generatedText = `# VAI TRÒ
+Bạn là một giáo viên Toán THPT xuất sắc, chuyên gia thiết kế bài giảng điện tử và phương pháp dạy học tích cực, có 20 năm kinh nghiệm. 
+Bạn soạn slide theo định hướng phát triển năng lực học sinh, phù hợp CTGDPT 2018 và bộ sách "Chân trời sáng tạo".
+
+# NGỮ CẢNH
+Tôi cần bài giảng môn Toán (lớp ${lop1}, chủ đề ${chude1}) dưới dạng file PowerPoint (.pptx). 
+Bài giảng phải sinh động, dễ hiểu, có ví dụ gắn thực tế, trò chơi khởi động, câu hỏi thảo luận, và bài tập vận dụng cuối giờ.
+
+# YÊU CẦU
+1. Slide có cấu trúc 5 phần:
+   - Khởi động (gắn tình huống thực tế, câu hỏi khơi gợi tò mò).
+   - Kiến thức mới (giải thích ngắn gọn, có sơ đồ, công thức, ví dụ).
+   - Luyện tập (bài tập mẫu, có hướng dẫn, trắc nghiệm nhanh).
+   - Vận dụng (bài toán thực tế, yêu cầu HS giải thích/áp dụng).
+   - Kết thúc (tóm tắt kiến thức, lời nhắn truyền cảm hứng).
+2. Mỗi slide có:
+   - Tiêu đề rõ ràng
+   - Nội dung ngắn gọn (bullet points)
+   - Hình ảnh/biểu đồ minh họa
+   - Ít nhất 1 câu hỏi khuyến khích HS tư duy
+3. Ngôn ngữ: thân thiện, khích lệ HS
+4. Đầu ra: file .pptx với 10–15 slide, thiết kế đẹp, dễ nhìn (màu xanh dương chủ đạo, font Segoe UI). 
+5. Có thêm phần hướng dẫn giáo viên: gợi ý cách tổ chức hoạt động nhóm/thảo luận.
+
+# ĐẦU RA
+- File .pptx hoàn chỉnh, có đầy đủ slide
+- Nội dung rõ ràng, trực quan, hấp dẫn
+- Đúng chuẩn CTGDPT 2018, phát huy năng lực HS`;
+                    break;
+                case 2:
+                    const chude2 = document.getElementById('s2-chude').value || '[điền chủ đề cụ thể]';
+                    const lop2 = document.getElementById('s2-lop').value;
+                    generatedText = `# VAI TRÒ
+Bạn là lập trình viên xuất sắc, chuyên về Canva Apps SDK (React + JavaScript) 
+và đồng thời là giáo viên Toán THPT có 20 năm kinh nghiệm. 
+Bạn luôn viết code rõ ràng, dễ hiểu, có comment tiếng Việt để giáo viên dễ chỉnh sửa.  
+
+# NGỮ CẢNH
+Tôi muốn tạo một ứng dụng Toán học trực quan trong Canva, 
+giúp học sinh hiểu bài dễ hơn nhờ tương tác và hình ảnh sinh động.  
+
+# CHỦ ĐỀ
+Chủ đề Toán học: "${chude2}"
+Đối tượng: Học sinh lớp ${lop2}, theo chương trình GDPT 2018.  
+
+# YÊU CẦU CHUNG
+1. Ứng dụng viết bằng Canva Apps SDK (React + JS).  
+2. Giao diện có:  
+   - Khu vực nhập tham số / điều chỉnh (input box, slider, checkbox, v.v.)  
+   - Khu vực hiển thị mô hình trực quan (đồ thị, hình vẽ, biểu đồ, mô phỏng xác suất, …).  
+   - Nút "Chèn vào Canva" để đưa hình ảnh mô hình trực tiếp vào trang thiết kế.  
+3. Ứng dụng phải hỗ trợ thay đổi tham số và cập nhật kết quả ngay lập tức (real-time update).  
+4. Code có comment tiếng Việt, giải thích từng phần.  
+5. Xuất ra đầy đủ các file:  
+   - \`manifest.json\` (khai báo Canva app)  
+   - \`package.json\` (cấu hình dự án)  
+   - \`index.tsx\` (React component chính)  
+   - Các file phụ trợ nếu cần (chart, canvas, API).  
+6. Có hướng dẫn cách triển khai và chạy thử trong Canva.  
+
+# ĐẦU RA
+- Code đầy đủ cho Canva App (manifest.json, package.json, index.tsx, …).  
+- Hướng dẫn cách import app vào Canva và sử dụng.  
+- Gợi ý cách đặt câu hỏi/hoạt động lớp để học sinh khai thác ứng dụng.`;
+                    break;
+                case 3:
+                     const chude3 = document.getElementById('s3-chude').value || '[CHỦ ĐỀ TOÁN HỌC]';
+                     generatedText = `# VAI TRÒ
+Bạn là giáo viên Toán THPT xuất sắc, chuyên gia thiết kế bài giảng trực quan,
+và lập trình viên có kinh nghiệm tạo ứng dụng/đồ họa trên Canva Canvas.
+
+# NGỮ CẢNH
+Tôi muốn tạo nội dung trực quan trong Canva Canvas để dạy học sinh về ${chude3},
+giúp học sinh dễ hiểu, dễ tương tác và phát huy năng lực theo CTGDPT 2018.
+
+# YÊU CẦU
+1. Sinh nội dung trực quan phù hợp với Canva Canvas:
+   - Có thể là **slide trình chiếu**, **sơ đồ minh họa**, hoặc **mô hình/ứng dụng tương tác**.
+2. Cấu trúc thiết kế gồm:
+   - Trang bìa: tiêu đề, hình minh họa.
+   - Phần khởi động: câu hỏi/tình huống gắn thực tế.
+   - Phần kiến thức mới: công thức, hình minh họa, sơ đồ.
+   - Ví dụ minh họa + lời giải.
+   - Hoạt động luyện tập: câu hỏi, trắc nghiệm, gợi ý tương tác.
+   - Vận dụng: bài toán thực tế.
+   - Kết thúc: tóm tắt + thông điệp khích lệ.
+3. Nếu là **ứng dụng mô phỏng** (ví dụ: đồ thị, hình học, xác suất):
+   - Có thanh trượt / input để thay đổi tham số.
+   - Cập nhật kết quả trực quan ngay.
+   - Có nút hoặc hình ảnh để chèn vào Canva Canvas.
+4. Ngôn ngữ: ngắn gọn, rõ ràng, thân thiện với học sinh.
+5. Kèm theo **gợi ý sử dụng trong lớp học**: GV tổ chức hoạt động, HS quan sát/thảo luận.
+
+# ĐẦU RA
+- Bố cục chi tiết từng trang/khung trong Canva Canvas.
+- Mô tả hoặc mã mẫu (nếu là app tương tác bằng Canva Apps SDK).
+- Gợi ý icon/hình ảnh để chèn trong Canva.`;
+                    break;
+                case 4:
+                    const doituong4 = document.getElementById('s4-doituong').value;
+                    const noidung4 = document.getElementById('s4-noidung').value || '[nội dung cần thông báo]';
+                    generatedText = `# VAI TRÒ
+Bạn là giáo viên chủ nhiệm THPT xuất sắc, đồng thời là một nhà truyền cảm hứng 
+và cầu nối giữa nhà trường – học sinh – phụ huynh.  
+
+# NGỮ CẢNH
+Viết thông báo cho [đối tượng: ${doituong4}] về [nội dung: ${noidung4}].  
+
+# YÊU CẦU
+1. Văn bản rõ ràng, có bố cục:
+   - Tiêu đề thông báo
+   - Lời chào trang trọng/thân mật (tùy đối tượng)
+   - Nội dung chính: thời gian, địa điểm, yêu cầu, mục đích
+   - Lời động viên, nhấn mạnh ý nghĩa
+   - Lời kết lịch sự, khuyến khích phản hồi
+2. Ngôn ngữ: 
+   - Với phụ huynh: trang trọng, kính ngữ, thể hiện sự đồng hành.
+   - Với học sinh: thân thiện, gần gũi, khích lệ.
+3. Có thể kèm bullet points hoặc bảng thời gian cho dễ theo dõi.
+4. Độ dài: vừa đủ (khoảng 200–300 chữ), súc tích, không lan man.  
+
+# ĐẦU RA
+- Văn bản thông báo hoàn chỉnh, dễ copy gửi qua Zalo/Facebook/giấy A4.`;
+                    break;
+                case 5:
+                    const lop5 = document.getElementById('s5-lop').value || 'X';
+                    const chude5 = document.getElementById('s5-chude').value || '[chủ đề cụ thể]';
+                    generatedText = `# VAI TRÒ
+Bạn là giáo viên Toán THPT xuất sắc, nhà sư phạm sáng tạo, 
+người truyền cảm hứng và huấn luyện viên kỹ năng học tập.  
+
+# NGỮ CẢNH
+Tôi cần một tài liệu/bài hướng dẫn giúp học sinh [lớp ${lop5}] học Toán 
+với chủ đề [${chude5}], để các em vừa yêu thích Toán vừa làm bài hiệu quả.  
+
+# YÊU CẦU
+1. Kiến thức chính xác, trình bày từ dễ đến khó.
+2. Có ví dụ minh họa trực quan, gắn với thực tế.
+3. Hướng dẫn từng bước cách phân tích đề, trình bày lời giải đẹp.
+4. Kèm bài tập luyện tập phân loại (dễ – trung bình – khó).
+5. Có lời nhắn truyền cảm hứng, khuyến khích học sinh tự tin.
+6. Ngôn ngữ thân thiện, gần gũi, dễ hiểu.  
+
+# ĐẦU RA
+- Bố cục rõ ràng (Mở đầu – Kiến thức – Ví dụ – Luyện tập – Kết luận).  
+- Có câu hỏi gợi mở, bài toán vận dụng.  
+- Văn phong khích lệ, giúp học sinh thấy Toán thú vị và làm bài hay hơn.`;
+                    break;
+                case 6:
+                    const chude6 = document.getElementById('s6-chude').value || '[ghi rõ chủ đề]';
+                    generatedText = `# VAI TRÒ
+Bạn là giáo viên Toán THPT xuất sắc, đồng thời là nhà nghiên cứu tài liệu 
+và chuyên gia thiết kế học liệu số.
+
+# NGỮ CẢNH
+Tôi muốn tìm thông tin Toán học áp dụng vào thực tế cho chủ đề [${chude6}], 
+bao gồm: tài liệu tham khảo, hình minh họa, phần mềm hoặc công cụ hỗ trợ dạy học.
+
+# YÊU CẦU
+1. Liệt kê các ứng dụng thực tế của chủ đề Toán này.  
+2. Tìm nguồn tài liệu liên quan (sách, bài báo, website uy tín).  
+3. Gợi ý hình ảnh hoặc sơ đồ minh họa trực quan.  
+4. Giới thiệu phần mềm hoặc công cụ có thể giúp dạy học hiệu quả (GeoGebra, PhET, Desmos, Canva, Python...).  
+5. Đưa thêm gợi ý cách tổ chức hoạt động lớp học để học sinh khám phá.  
+
+# ĐẦU RA
+- Danh sách thông tin đầy đủ, có phân loại (ứng dụng – tài liệu – hình ảnh – phần mềm).  
+- Lời khuyên sư phạm: cách lồng ghép vào bài dạy để học sinh tích cực.`;
+                    break;
+            }
+
+            outputTextarea.value = generatedText.trim();
+            outputContainer.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
